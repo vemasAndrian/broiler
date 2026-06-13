@@ -1,0 +1,113 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet, ActivityIndicator } from 'react-native';
+import { handleUserLogin } from '../services/profileService';
+import { useAuth } from '../AuthProvider';
+
+const LoginScreen = ({ navigation }) => {
+	const [username, setUsername] = useState('');
+	const [password, setPassword] = useState('');
+	const [loading, setLoading] = useState(false);
+	const { login } = useAuth();
+
+	const handleLogin = async () => {
+		if (!username || !password) {
+			Alert.alert('Error', 'Username dan password tidak boleh kosong');
+			return;
+		}
+
+		setLoading(true);
+
+		try {
+			const result = await login(username, password);
+
+			if (result.error) {
+				Alert.alert('Terjadi kesahalan', "Username dan password salah");
+				console.log(result);
+				setLoading(false);
+				return;
+			}
+		} catch (e) {
+			console.log(e);
+		}
+
+
+	};
+
+	return (
+		<View style={styles.container}>
+			<Text style={styles.subtitle}>Log In ke Akun Anda</Text>
+
+			<TextInput
+				style={styles.input}
+				placeholder="Username"
+				value={username}
+				onChangeText={setUsername}
+				autoCapitalize="none"
+			/>
+
+			<TextInput
+				style={styles.input}
+				placeholder="Password"
+				value={password}
+				onChangeText={setPassword}
+				secureTextEntry={true}
+			/>
+
+			<TouchableOpacity
+				style={styles.button}
+				onPress={handleLogin}
+				disabled={loading}
+			>
+				{loading ? (
+					<ActivityIndicator color="white" />
+				) : (
+					<Text style={styles.buttonText}>Masuk</Text>
+				)}
+			</TouchableOpacity>
+		</View>
+	);
+};
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+		justifyContent: 'center',
+		padding: 20,
+		backgroundColor: '#fff',
+	},
+	title: {
+		fontSize: 24,
+		fontWeight: 'bold',
+		textAlign: 'center',
+		color: '#E63946',
+		marginBottom: 5,
+	},
+	subtitle: {
+		fontSize: 16,
+		textAlign: 'center',
+		color: '#666',
+		marginBottom: 30,
+	},
+	input: {
+		borderWidth: 1,
+		borderColor: '#ddd',
+		padding: 15,
+		borderRadius: 10,
+		marginBottom: 15,
+		fontSize: 16,
+	},
+	button: {
+		backgroundColor: '#E63946',
+		padding: 15,
+		borderRadius: 10,
+		alignItems: 'center',
+		marginTop: 10,
+	},
+	buttonText: {
+		color: '#fff',
+		fontSize: 18,
+		fontWeight: 'bold',
+	},
+});
+
+export default LoginScreen;
