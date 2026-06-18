@@ -50,11 +50,8 @@ export default function DriverNavigator() {
     return (
         <Stack.Navigator>
             <Stack.Screen name='mainApp' component={TabMenu} options={{ headerShown: false }} />
-            {/* <Stack.Screen name='biodata' component={LengkapiDataScreen} /> */}
-            {/* <Stack.Screen name='uploadProfile' component={UploadFotoProfileScreen} options={{ title: "" }} /> */}
-            {/* <Stack.Screen name='buatProses' component={BuatProsesScreen} /> */}
-            <Stack.Screen name='detailProses' component={DetailProsesScreen} />
-            <Stack.Screen name='detailRiwayat' component={DetailRiwayatScreen} />
+            <Stack.Screen name='detailProses' component={DetailProsesScreen} options={{ title: 'Detail Proses' }} />
+            <Stack.Screen name='detailRiwayat' component={DetailRiwayatScreen} options={{ title: 'Detail Riwayat' }} />
             <Stack.Screen name='editProfile' component={EditProfileScreen} options={{ headerShown: false }}/>
         </Stack.Navigator>
     )

@@ -13,12 +13,15 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LoadingOverlay from '../../komponen/LoadingOverlay';
 import { handleRegisterUser } from '../../services/profileService';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function DaftarDriverScreen({ navigation }) {
 	const [username, setUsername] = useState('');
 	const [password, setPassword] = useState('');
 	const [confirmPassword, setConfirmPassword] = useState('');
 	const [loading, setLoading] = useState(false);
+	const [showPassword, setShowPassword] = useState(false);
+	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
 	const handleRegister = async () => {
 		if (!username || !password || !confirmPassword) {
@@ -89,13 +92,25 @@ export default function DaftarDriverScreen({ navigation }) {
 						</Text>
 						<View style={styles.inputContainer}>
 							<Text style={styles.floatingPlaceholder}>Sandi</Text>
-							<TextInput
-								style={styles.textInput}
-								placeholderTextColor="#A0A0A0"
-								secureTextEntry={true}
-								value={password}
-								onChangeText={setPassword}
-							/>
+							<View style={styles.inputRow}>
+								<TextInput
+									style={[styles.textInput, styles.inputFlex]}
+									placeholderTextColor="#A0A0A0"
+									secureTextEntry={!showPassword}
+									value={password}
+									onChangeText={setPassword}
+								/>
+								<TouchableOpacity
+									onPress={() => setShowPassword(!showPassword)}
+									style={styles.eyeBtn}
+								>
+									{(showPassword) ? (
+										<Ionicons name="eye" size={20} color="black" />
+									) : (
+										<Ionicons name="eye-off" size={20} color="black" />
+									)}
+								</TouchableOpacity>
+							</View>
 						</View>
 					</View>
 
@@ -104,13 +119,25 @@ export default function DaftarDriverScreen({ navigation }) {
 						<Text style={styles.fieldLabel}>Masukan Ulang Sandi</Text>
 						<View style={styles.inputContainer}>
 							<Text style={styles.floatingPlaceholder}>Ulangi</Text>
-							<TextInput
-								style={styles.textInput}
-								placeholderTextColor="#A0A0A0"
-								secureTextEntry={true}
-								value={confirmPassword}
-								onChangeText={setConfirmPassword}
-							/>
+							<View style={styles.inputRow}>
+								<TextInput
+									style={[styles.textInput, styles.inputFlex]}
+									placeholderTextColor="#A0A0A0"
+									secureTextEntry={!showConfirmPassword}
+									value={confirmPassword}
+									onChangeText={setConfirmPassword}
+								/>
+								<TouchableOpacity
+									onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+									style={styles.eyeBtn}
+								>
+									{(showConfirmPassword) ? (
+										<Ionicons name="eye" size={20} color="black" />
+									) : (
+										<Ionicons name="eye-off" size={20} color="black" />
+									)}
+								</TouchableOpacity>
+							</View>
 						</View>
 					</View>
 
@@ -181,6 +208,22 @@ const styles = StyleSheet.create({
 		color: '#000000',
 		paddingVertical: Platform.OS === 'ios' ? 6 : 4,
 		fontWeight: '500',
+	},
+	inputRow: {
+		flexDirection: 'row',
+		alignItems: 'center',
+	},
+	inputFlex: {
+		flex: 1,
+	},
+	eyeBtn: {
+		paddingLeft: 8,
+		paddingVertical: 4,
+		justifyContent: 'center',
+		alignItems: 'center',
+	},
+	eyeIcon: {
+		fontSize: 18,
 	},
 	btnDaftar: {
 		backgroundColor: '#1D68E4', // Warna biru seragam dengan tombol utama aplikasi kamu

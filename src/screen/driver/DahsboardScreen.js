@@ -103,9 +103,6 @@ export default function DashboardScreen({ navigation }) {
 						</View>
 					</View>
 
-					{/* DESKRIPSI TENGAH */}
-					<Text style={styles.driverText}>{"Driver telah berangkat"}</Text>
-
 					{/* GARIS PEMISAH (HR) */}
 					<View style={styles.separator} />
 
@@ -264,13 +261,6 @@ const styles = StyleSheet.create({
 		fontSize: 10,
 		color: '#666',
 		flex: 1,
-	},
-
-	driverText: {
-		textAlign: 'center',
-		fontSize: 12,
-		color: '#333',
-		marginBottom: 15,
 	},
 	separator: {
 		height: 1,

@@ -66,8 +66,7 @@ export const insertLocations = async (locationData) => {
     });
 
     const resData = await response.json();
-    console.log(resData);
-
+    
     return resData;
 }
 
@@ -79,7 +78,6 @@ export const insertProses = async (prosesData) => {
     });
 
     const resData = await response.json();
-    console.log(resData);
 
     return resData;
 }

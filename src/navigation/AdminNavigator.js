@@ -55,14 +55,12 @@ export default function DriverNavigator() {
     return (
         <Stack.Navigator>
             <Stack.Screen name='mainApp' component={TabMenu} options={{ headerShown: false }} />
-            {/* <Stack.Screen name='biodata' component={LengkapiDataScreen} />
-            <Stack.Screen name='uploadProfile' component={UploadFotoProfileScreen} options={{ title: "" }} /> */}
-            <Stack.Screen name='buatProses' component={BuatProsesScreen} />
-            <Stack.Screen name='detailProses' component={DetailProsesScreen} />
-            <Stack.Screen name='detailRiwayat' component={DetailRiwayatScreen} />
-            <Stack.Screen name='daftarDriver' component={DaftarDriverScreen} />
-            <Stack.Screen name='listDriver' component={ListDriverScreen} />
-            <Stack.Screen name='detailDriver' component={DetailDriverScreen} />
+            <Stack.Screen name='buatProses' component={BuatProsesScreen} options={{ title: 'Buat Proses Baru' }} />
+            <Stack.Screen name='detailProses' component={DetailProsesScreen} options={{ title: 'Detail Proses' }} />
+            <Stack.Screen name='detailRiwayat' component={DetailRiwayatScreen} options={{ title: 'Detail Riwayat' }} />
+            <Stack.Screen name='daftarDriver' component={DaftarDriverScreen} options={{ title: 'Tambah Driver' }} />
+            <Stack.Screen name='listDriver' component={ListDriverScreen} options={{ title: 'Daftar Driver' }} />
+            <Stack.Screen name='detailDriver' component={DetailDriverScreen} options={{ title: 'Detail Driver' }} />
         </Stack.Navigator>
     )
 }

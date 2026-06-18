@@ -15,8 +15,8 @@ import LoadingOverlay from '../../komponen/LoadingOverlay';
 import dateFormatter from '../../lib/dateFormatter';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
-
-const LOGO_BASE64 = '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';
+import { Asset } from 'expo-asset';
+import * as FileSystem from 'expo-file-system/legacy';
 
 export default function LaporanScreen() {
     const [activeFilter, setActiveFilter] = useState('Hari');
@@ -41,7 +41,19 @@ export default function LaporanScreen() {
     const handleDownloadPDF = async () => {
         try {
             setLoading(true);
-            
+
+            // Baca logo dari asset sebagai base64
+            const asset = Asset.fromModule(
+                require('../../../assets/logo.png')
+            );
+            await asset.downloadAsync();
+            const logoBase64 = await FileSystem.readAsStringAsync(
+                asset.localUri || asset.uri,
+                {
+                    encoding: FileSystem.EncodingType.Base64,
+                }
+            );
+
             // Build the table rows HTML dynamically
             const rowsHtml = tableData.map((row, index) => {
                 const totalHargaBarisIni = row.proses_item?.reduce((sum, item) => {
@@ -249,7 +261,7 @@ export default function LaporanScreen() {
             <body>
                 <div class="header">
                     <div class="logo-section">
-                        <img class="logo" src="data:image/png;base64,${LOGO_BASE64}" alt="Logo" />
+                        <img class="logo" src="data:image/png;base64,${logoBase64}" alt="Logo" />
                         <div class="title-section">
                             <span class="company-subtitle">CV. AULIA MADINA</span>
                             <h1 class="company-title">Broiler</h1>
@@ -323,7 +335,7 @@ export default function LaporanScreen() {
             <LoadingOverlay visible={loading} message='Memuat...' />
             <View style={styles.headerContainer}>
                 <Image source={require('../../../assets/logo.png')} style
-                ={{ width: 55   }} />
+                    ={{ width: 55 }} />
                 <Text style={styles.headerSubTitle}>CV. AULIA MADINA</Text>
                 <Text style={styles.headerTitle}>Broiler</Text>
             </View>
@@ -426,10 +438,10 @@ export default function LaporanScreen() {
                                                     </Text>
                                                 );
                                             })}
-                                        </View> 
+                                        </View>
 
                                         {/* 3. Kolom Total Harga (Hasil penjumlahan dari semua Sub Total di atas, TIDAK di-looping) */}
-                                        <Text style={[styles.bodyCell, { width: 110}]}>
+                                        <Text style={[styles.bodyCell, { width: 110 }]}>
                                             Rp {totalHargaBarisIni.toLocaleString('id-ID')}
                                         </Text>
 
