@@ -17,11 +17,17 @@ import { getAllRiwayat } from '../../services/riwayatService';
 export default function RiwayatScreen({ navigation }) {
     const [riwayat, setRiwayat] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const { user } = useAuth();
 
     useEffect(() => {
         loadRiwayat();
     }, []);
+
+    async function onRefresh() {
+        setRefreshing(true);
+        await loadRiwayat();
+    }
 
     async function loadRiwayat() {
         setLoading(true);
@@ -37,6 +43,7 @@ export default function RiwayatScreen({ navigation }) {
 
         setRiwayat(groupAndSortRiwayat(resData.data));
         setLoading(false);
+        setRefreshing(false);
     }
 
     function formatTanggal(dateString) {

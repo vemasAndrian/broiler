@@ -1,21 +1,8 @@
 import { supabase } from "../../lib/supabase";
 import { getUserProfile } from "./profileService";
 
-// export const getAllProses = async (user_id) => {
-//     const { data, error } = await supabase
-//         .from('proses')
-//         .select('*')
-//         .not('status', 'in', '("Selesai","Dibatalkan")')
-//         .eq('user_id', user_id)
-//         .order('created_at', { ascending: false });
-
-//     if (error) { throw new Error(error.message) }
-
-//     return data;
-// }
-
 export const getDetailProses = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/driver/proses/${id}`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/proses/${id}`, {
         method: 'GET',
     });
 
@@ -25,7 +12,7 @@ export const getDetailProses = async (id) => {
 }
 
 export const updateStatusProses = async (updateData, id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/driver/proses/${id}`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/proses/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updateData)
@@ -37,7 +24,7 @@ export const updateStatusProses = async (updateData, id) => {
 }
 
 export const updateProses = async (updateData, id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses/${id}`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updateData)
@@ -59,7 +46,7 @@ export const getLatestProses = async () => {
 }
 
 export const insertLocations = async (locationData) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses/location`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses/location`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(locationData)
@@ -71,7 +58,7 @@ export const insertLocations = async (locationData) => {
 }
 
 export const insertProses = async (prosesData) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(prosesData)
@@ -83,7 +70,7 @@ export const insertProses = async (prosesData) => {
 }
 
 export const insertProsesItem = async (itemData) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses/item`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses/item`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(itemData)
@@ -95,7 +82,7 @@ export const insertProsesItem = async (itemData) => {
 }
 
 export const getDalamPerjalananOrSiapProses = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/driver/${id}/proses`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/${id}/proses`, {
         method: 'GET',
     });
 
@@ -105,7 +92,7 @@ export const getDalamPerjalananOrSiapProses = async (id) => {
 }
 
 export const getAllProses = async () => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses`, {
         method: 'GET',
     });
 
@@ -115,7 +102,7 @@ export const getAllProses = async () => {
 }
 
 export const handleLanjutkanProses = async (updateData, id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/driver/proses/${id}`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/proses/${id}`, {
         method: 'GET',
     });
 
@@ -134,7 +121,7 @@ export const handleBatalkanProses = async (id) => {
 }
 
 export const updateLocation = async (id, locationData) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses/location/${id}`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses/location/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(locationData)
@@ -146,7 +133,7 @@ export const updateLocation = async (id, locationData) => {
 }
 
 export const deleteProsesItemsByProsesId = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/proses/item/${id}`, {
+    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/proses/item/${id}`, {
         method: 'DELETE',
     });
 

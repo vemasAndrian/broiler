@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }) => {
 
 			const currentUser = JSON.parse(savedUser);
 
-			const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/users/profile/${currentUser.id}`, {
+			const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/users/profile/${currentUser.id}`, {
 				method: 'GET',
 				headers: { 'Content-Type': 'application/json' },
 			});
@@ -89,7 +89,7 @@ export const AuthProvider = ({ children }) => {
 	};
 
 	const login = async (username, password) => {
-		const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/users/login`, {
+		const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/users/login`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ username, password })
