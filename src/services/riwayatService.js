@@ -1,7 +1,7 @@
 import { supabase } from "../../lib/supabase";
 
 export const getDetailRiwayat = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/riwayat/${id}`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/riwayat/${id}`, {
         method: 'GET',
     });
 
@@ -11,7 +11,7 @@ export const getDetailRiwayat = async (id) => {
 }
 
 export const getAllRiwayat = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/${id}/riwayat`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/driver/${id}/riwayat`, {
         method: 'GET',
     });
 

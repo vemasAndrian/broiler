@@ -1,7 +1,7 @@
 import { supabase } from "../../lib/supabase";
 
 export const getUserProfile = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/users/profile/${id}`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/users/profile/${id}`, {
         method: 'GET',
     });
 
@@ -15,7 +15,7 @@ export const handleUserLogout = async () => {
 }
 
 export const handleLengkapiDataUser = async (data) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/users/profile`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/users/profile`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
@@ -27,7 +27,7 @@ export const handleLengkapiDataUser = async (data) => {
 }
 
 export const handleUserUpdate = async (updateData, id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/users/profile/${id}`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/users/profile/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updateData)
@@ -39,7 +39,7 @@ export const handleUserUpdate = async (updateData, id) => {
 }
 
 export const getUserSupir = async () => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/profile?role=supir`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/profile?role=supir`, {
         method: 'GET',
     });
 
@@ -49,7 +49,7 @@ export const getUserSupir = async () => {
 }
 
 export const deleteUser = async (id) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}:4000/api/admin/user/${id}`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/user/${id}`, {
         method: 'DELETE',
     });
 
@@ -59,7 +59,7 @@ export const deleteUser = async (id) => {
 }
 
 export const handleRegisterUser = async (data) => {
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/users/register`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/users/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

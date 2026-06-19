@@ -21,7 +21,7 @@ export const getLaporanData = async (filter) => {
         endDate = new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999);
     }
 
-    const response = await fetch(`http://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/laporan/${startDate.toLocaleString('sv-SE').replace('T', ' ')}/${endDate.toLocaleString('sv-SE').replace('T', ' ')}`, {
+    const response = await fetch(`https://${process.env.EXPO_PUBLIC_API_HOST}/api/admin/laporan/${startDate.toLocaleString('sv-SE').replace('T', ' ')}/${endDate.toLocaleString('sv-SE').replace('T', ' ')}`, {
         method: 'GET',
     });
 

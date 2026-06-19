@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
 		fontSize: 24,
 		fontWeight: 'bold',
 		textAlign: 'center',
-		color: '#E63946',
+		color: '#00fd58', // efefe
 		marginBottom: 5,
 	},
 	subtitle: {
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
 		fontSize: 16,
 	},
 	button: {
-		backgroundColor: '#E63946',
+		backgroundColor: '#E63946', // #E63946
 		padding: 15,
 		borderRadius: 10,
 		alignItems: 'center',
