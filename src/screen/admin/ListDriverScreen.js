@@ -76,9 +76,9 @@ export default function ListDriverScreen({ navigation }) {
             {/* Avatar Placeholder */}
             <View style={styles.avatarContainer}>
                 {item.avatar ? (
-                    <Image style={{ width: 100, height: 100, borderRadius: 50 }} source={{ uri: item.avatar }} />
+                    <Image style={{ width: '100%', height: '100%', borderRadius: 22 }} source={{ uri: item.avatar }} />
                 ) : (
-                    <Ionicons name="person-outline" size={60} color="#7f8c8d" />
+                    <Ionicons name="person-outline" size={24} color="#7f8c8d" style={{ marginBottom: 2 }} />
                 )}
             </View>
 
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
         borderWidth: 1.5,
         borderColor: '#4b5563',
         alignItems: 'center',
-        justifyContent: 'flex-end',
+        justifyContent: 'center',
         overflow: 'hidden',
         backgroundColor: '#e5e7eb',
     },

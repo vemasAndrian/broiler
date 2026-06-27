@@ -110,7 +110,7 @@ export default function DashboardScreen({ navigation }) {
 					<View style={styles.footerRow}>
 						<View style={styles.footerInfo}>
 							<Text style={styles.infoLabel}>
-								Customer: <Text style={styles.infoValue}>{item.customer || 'Burhan'}</Text>
+								Customer: <Text style={styles.infoValue}>{item.customer}</Text>
 							</Text>
 							<Text style={styles.infoLabel}>
 								Tanggal Kirim: <Text style={styles.infoValue}>{formatTanggal(item.tgl_penggiriman)}</Text>

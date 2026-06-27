@@ -36,15 +36,19 @@ export default function EditProfileScreen({ navigation, route }) {
     const { user, refreshUser } = useAuth();
 
     useEffect(() => {
-        setUsername(user.username);
-        setnama(userData.nama);
-        setDob(userData.tgl_lahir);
-        setTempatLahir(userData.tempat_lahir);
-        setAddress(userData.alamat);
-        setPhone(userData.no_telp);
-        setPlateNumber(userData.no_kendaraan);
-        setAvatar(userData.avatar);
-    }, []);
+        if (user) {
+            setUsername(user.username);
+        }
+        if (userData) {
+            setnama(userData.nama);
+            setDob(userData.tgl_lahir);
+            setTempatLahir(userData.tempat_lahir);
+            setAddress(userData.alamat);
+            setPhone(userData.no_telp);
+            setPlateNumber(userData.no_kendaraan);
+            setAvatar(userData.avatar);
+        }
+    }, [user, userData]);
 
     const activeImageUri = photoUri ? photoUri : avatar;
 
@@ -87,6 +91,7 @@ export default function EditProfileScreen({ navigation, route }) {
             return;
         };
 
+        await refreshUser();
         setLoading(false);
         navigation.goBack();
     };

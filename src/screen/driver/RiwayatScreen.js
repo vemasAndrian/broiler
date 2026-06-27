@@ -148,6 +148,8 @@ export default function RiwayatScreen({ navigation }) {
                 renderSectionHeader={({ section: { title } }) => (
                     <Text style={styles.dateGroupText}>{title}</Text>
                 )}
+                refreshing={refreshing}
+                onRefresh={onRefresh}
                 contentContainerStyle={styles.listContent}
             />
         </SafeAreaView>

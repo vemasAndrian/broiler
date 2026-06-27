@@ -57,19 +57,23 @@ export const AuthProvider = ({ children }) => {
 			});
 
 			if (response.ok) {
-				const resData = await response.json(); // Format response disamakan dari backend
+				const resData = await response.json(); 
+				const updatedProfile = resData.data || resData;
 
 				// Simpan data terbaru ke storage lokal
-				await AsyncStorage.setItem('@user_session', JSON.stringify(resData));
+				const newUserData = {
+					id: currentUser.id,
+					profile_id: updatedProfile.profile_id || updatedProfile.id || currentUser.profile_id,
+					username: updatedProfile.username || currentUser.username,
+					role: updatedProfile.role || currentUser.role,
+					nama: updatedProfile.nama || currentUser.nama,
+					is_complete: updatedProfile.is_complete !== undefined ? updatedProfile.is_complete : currentUser.is_complete
+				};
+
+				await AsyncStorage.setItem('@user_session', JSON.stringify(newUserData));
 
 				// Update state
-				setUser({
-					id: resData.id,
-					username: resData.username,
-					role: resData.role || null,
-					nama: resData.nama || null,
-					is_complete: resData.is_complete
-				});
+				setUser(newUserData);
 			}
 		} catch (error) {
 			console.error("Error refreshing user:", error);
@@ -110,8 +114,14 @@ export const AuthProvider = ({ children }) => {
 		setUser(resData.data.user);
 	};
 
-	const updateIsComplete = () => {
-		setUser({ ...user, is_complete: true })
+	const updateIsComplete = async () => {
+		const updated = { ...user, is_complete: true };
+		try {
+			await AsyncStorage.setItem('@user_session', JSON.stringify(updated));
+		} catch (e) {
+			console.error(e);
+		}
+		setUser(updated);
 	}
 
 	return (

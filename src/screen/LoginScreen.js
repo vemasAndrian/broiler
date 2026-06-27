@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet, ActivityIndicator } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { handleUserLogin } from '../services/profileService';
 import { useAuth } from '../AuthProvider';
 
 const LoginScreen = ({ navigation }) => {
 	const [username, setUsername] = useState('');
 	const [password, setPassword] = useState('');
+	const [showPassword, setShowPassword] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const { login } = useAuth();
 
@@ -45,13 +47,25 @@ const LoginScreen = ({ navigation }) => {
 				autoCapitalize="none"
 			/>
 
-			<TextInput
-				style={styles.input}
-				placeholder="Password"
-				value={password}
-				onChangeText={setPassword}
-				secureTextEntry={true}
-			/>
+			<View style={styles.passwordContainer}>
+				<TextInput
+					style={styles.passwordInput}
+					placeholder="Password"
+					value={password}
+					onChangeText={setPassword}
+					secureTextEntry={!showPassword}
+				/>
+				<TouchableOpacity
+					onPress={() => setShowPassword(!showPassword)}
+					style={styles.eyeIcon}
+				>
+					<Ionicons
+						name={showPassword ? 'eye-off' : 'eye'}
+						size={22}
+						color="#666"
+					/>
+				</TouchableOpacity>
+			</View>
 
 			<TouchableOpacity
 				style={styles.button}
@@ -95,6 +109,24 @@ const styles = StyleSheet.create({
 		borderRadius: 10,
 		marginBottom: 15,
 		fontSize: 16,
+	},
+	passwordContainer: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		borderWidth: 1,
+		borderColor: '#ddd',
+		borderRadius: 10,
+		marginBottom: 15,
+	},
+	passwordInput: {
+		flex: 1,
+		padding: 15,
+		fontSize: 16,
+	},
+	eyeIcon: {
+		paddingHorizontal: 15,
+		justifyContent: 'center',
+		alignItems: 'center',
 	},
 	button: {
 		backgroundColor: '#E63946', // #E63946

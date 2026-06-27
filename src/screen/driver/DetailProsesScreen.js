@@ -184,7 +184,7 @@ export default function DetailProsesScreen({ route, navigation }) {
         const resultData = await updateStatusProses(updateData, id);
 
         if (resultData.error) {
-            Alert.alert("Gagal", "Gagal memperbaru status pengiriman. Silakan coba lagi.");
+            Alert.alert("Gagal", "Gagal memperbarui status pengiriman. Silakan coba lagi.");
             setLoading(false);
             return;
         }
