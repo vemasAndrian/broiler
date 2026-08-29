@@ -40,7 +40,14 @@ const OrderCard = ({ item, onPress }) => {
         <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.8}>
             {/* Header Kartu (Profile & Info Utama) */}
             <View style={styles.cardHeader}>
-                <View style={styles.profileSection}>
+                <View style={styles.avatarContainer}>
+                    {driverAvatar ? (
+                        <Image style={{ width: '100%', height: '100%', borderRadius: 22 }} source={{ uri: driverAvatar }} />
+                    ) : (
+                        <Ionicons name="person-outline" size={24} color="#7f8c8d" style={{ marginBottom: 2 }} />
+                    )}
+                </View>
+                {/* <View style={styles.profileSection}>
                     <View style={styles.avatarCircle}>
                         {driverAvatar ? (
                             <Image style={{ width: 60, height: 60, borderRadius: 50 }} source={{ uri: driverAvatar }} />
@@ -49,7 +56,7 @@ const OrderCard = ({ item, onPress }) => {
                         )}
                     </View>
                     <Text style={styles.driverName} numberOfLines={2}>{driverName}</Text>
-                </View>
+                </View> */}
 
                 <View style={styles.infoSection}>
                     <Text style={styles.orderTitle} numberOfLines={2}>
@@ -272,20 +279,17 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'flex-start',
     },
-    profileSection: {
+    avatarContainer: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        borderWidth: 1.5,
+        borderColor: '#4b5563',
         alignItems: 'center',
-        width: 60,
-        marginRight: 12,
-    },
-    avatarCircle: {
-        width: 50,
-        height: 50,
-        borderRadius: 25,
-        borderWidth: 1,
-        borderColor: '#000000',
         justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#EAEAEA',
+        overflow: 'hidden',
+        backgroundColor: '#e5e7eb',
+        marginRight: 10
     },
     driverName: {
         fontSize: 12,

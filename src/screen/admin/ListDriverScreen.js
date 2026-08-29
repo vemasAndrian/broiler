@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import LoadingOverlay from '../../komponen/LoadingOverlay';
 import { deleteUser, getUserSupir } from '../../services/profileService';
+import { getAllProses } from '../../services/prosesService';
 
 export default function ListDriverScreen({ navigation }) {
     const [drivers, setDrivers] = useState([]);
@@ -36,10 +37,22 @@ export default function ListDriverScreen({ navigation }) {
         loadDrivers();
     }, []);
 
-    async function handleDeleteUser(id) {
+    async function handleDeleteUser(user_id, profile_id) {
         setLoading(true);
 
-        const resData = await deleteUser(id);
+        const dataProses = await getAllProses();
+
+        const hasProses = dataProses.data.some(
+            item => item.profile_id === profile_id
+        );
+
+        if (hasProses) {
+            Alert.alert("Terjadi kesalahan", "Tidak dapat mengahpus driver yang sudah memiliki proses!");
+            setLoading(false);
+            return;
+        }
+
+        const resData = await deleteUser(user_id);
 
         if (resData.error) {
             Alert.alert("Terjadi kesalahan", "Gagal menghapus driver");
@@ -52,7 +65,7 @@ export default function ListDriverScreen({ navigation }) {
         setLoading(false);
     }
 
-    function konfirmasiHapus(id, nama) {
+    function konfirmasiHapus(user_id, profile_id, nama) {
         Alert.alert(
             "Hapus Driver",
             `Apakah Anda yakin ingin menghapus driver "${nama || 'ini'}"? Tindakan ini tidak dapat dibatalkan.`,
@@ -64,7 +77,7 @@ export default function ListDriverScreen({ navigation }) {
                 {
                     text: "Hapus",
                     style: "destructive",
-                    onPress: () => handleDeleteUser(id),
+                    onPress: () => handleDeleteUser(user_id, profile_id),
                 },
             ]
         );
@@ -103,7 +116,7 @@ export default function ListDriverScreen({ navigation }) {
                 {/* Tombol Delete */}
                 <TouchableOpacity
                     style={styles.deleteButton}
-                    onPress={() => konfirmasiHapus(item.user_id, item.nama)}
+                    onPress={() => konfirmasiHapus(item.user_id, item.profile_id, item.nama)}
                 >
                     <Ionicons name="trash-outline" size={16} color="#ef4444" style={styles.iconStyle} />
                     <Text style={styles.deleteButtonText}>Delete</Text>

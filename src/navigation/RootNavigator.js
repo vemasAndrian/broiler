@@ -13,13 +13,11 @@ export default function RootNavigator() {
         return <AuthNavigator />
     }
 
-    if (user.is_complete) {
-        if (user.role === 'admin') {
-            return <AdminNavigator />
-        }
-
+    if (!user.is_complete && user.role === 'admin') {
+        return <AdminNavigator />
+    } else if (user.is_complete && user.role !== 'admin') {
         return <DriverNavigator />
     } else {
-       return <CompleteProfileNavigator />
+        return <CompleteProfileNavigator />
     }
 }
